@@ -1,8 +1,14 @@
-
 import streamlit as st
 import pickle
 import pandas as pd
+import numpy as np
 
+@st.cache_resource
+def load_model():
+    with open('pipe.pkl', 'rb') as f:
+        return pickle.load(f)
+
+pipe = load_model()
 # ---------------- CONFIG ----------------
 st.set_page_config(
     page_title="IPL | Match Predictor",
